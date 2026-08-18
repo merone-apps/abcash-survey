@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>かんたんアンケート｜60秒</title>
+<style>
+  :root{
+    --pink:#EC5695; --pink-deep:#C93E78; --pink-pale:#FDEFF5; --pink-line:#F5C3D8;
+    --ink:#4A3D44; --sub:#9A8791; --bg:#FFF7FA; --white:#FFFFFF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.8; font-size:15px;
+    display:flex; justify-content:center;
+  }
+  .app{width:min(440px,100%); min-height:100dvh; display:flex; flex-direction:column; padding:0 18px 40px;}
+
+  .head{padding:22px 2px 6px; text-align:center;}
+  .head .mini{font-size:11px; letter-spacing:.22em; color:var(--pink-deep); font-weight:700;}
+
+  .card{
+    background:var(--white); border:1.5px solid var(--pink-line); border-radius:20px;
+    padding:22px 20px; margin-top:14px; box-shadow:0 8px 26px rgba(236,86,149,.08);
+  }
+
+  /* start */
+  .hero{
+    background:linear-gradient(150deg,#FDE7F1,#FFF3F8); border:1.5px solid var(--pink-line);
+    border-radius:20px; padding:26px 20px; text-align:center; margin-top:14px;
+  }
+  .hero .h1{font-size:21px; font-weight:800; color:var(--pink-deep); letter-spacing:.04em;}
+  .hero .h2{font-size:13px; color:#A96F87; font-weight:700; margin-top:6px;}
+  .hero .meta{
+    display:flex; justify-content:center; gap:8px; margin-top:16px; flex-wrap:wrap;
+  }
+  .pill{background:var(--white); border:1.5px solid var(--pink-line); color:var(--pink-deep);
+    font-size:12px; font-weight:700; border-radius:999px; padding:5px 13px;}
+  .lead{font-size:13.5px; margin-top:16px; text-align:left;}
+  .privacy{font-size:11.5px; color:var(--sub); margin-top:12px; text-align:left;}
+
+  .btn{
+    display:block; width:100%; border:none; cursor:pointer; text-align:center; text-decoration:none;
+    background:var(--pink); color:#fff; font:inherit; font-size:15.5px; font-weight:800;
+    border-radius:999px; padding:15px 0; margin-top:18px; letter-spacing:.04em;
+    box-shadow:0 6px 16px rgba(236,86,149,.28); transition:transform .12s;
+  }
+  .btn:active{transform:scale(.98);}
+  .btn.ghost{background:var(--white); color:var(--pink-deep); border:1.5px solid var(--pink-line); box-shadow:none;}
+  .btn:focus-visible{outline:3px solid var(--pink-deep); outline-offset:2px;}
+
+  /* progress */
+  .prog{display:flex; align-items:center; gap:10px; margin-top:18px;}
+  .prog .txt{font-size:12px; font-weight:800; color:var(--pink-deep); white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .bar{flex:1; height:8px; background:#F7DCE8; border-radius:999px; overflow:hidden;}
+  .bar i{display:block; height:100%; width:0; background:var(--pink); border-radius:999px; transition:width .3s;}
+
+  /* question */
+  .qno{font-size:11px; font-weight:800; letter-spacing:.18em; color:var(--pink-deep);}
+  .qtext{font-size:16.5px; font-weight:800; margin:8px 0 16px; text-wrap:balance;}
+  .opts{display:flex; flex-direction:column; gap:10px;}
+  .opt{
+    appearance:none; border:1.5px solid var(--pink-line); background:var(--pink-pale); color:var(--ink);
+    font:inherit; font-size:14.5px; font-weight:700; border-radius:16px; padding:14px 16px;
+    cursor:pointer; text-align:left; transition:background .15s, border-color .15s;
+  }
+  .opt:active{background:#FADBE9; border-color:var(--pink);}
+  .opt:focus-visible{outline:3px solid var(--pink); outline-offset:1px;}
+  .back{
+    appearance:none; border:none; background:none; color:var(--sub); font:inherit; font-size:12.5px;
+    font-weight:700; margin-top:14px; cursor:pointer; padding:6px;
+  }
+
+  /* thanks */
+  .thanks-emoji{font-size:40px; text-align:center; margin-top:4px;}
+  .thanks h2{font-size:19px; font-weight:800; color:var(--pink-deep); text-align:center; margin-top:6px;}
+  .thanks p{font-size:13.5px; margin-top:12px;}
+  .giftbox{
+    background:var(--pink-pale); border:1.5px dashed var(--pink); border-radius:16px;
+    padding:14px 16px; margin-top:16px;
+  }
+  .giftbox .g1{font-size:11px; font-weight:800; letter-spacing:.16em; color:var(--pink-deep);}
+  .giftbox .g2{font-size:14.5px; font-weight:800; margin-top:3px;}
+  .note{font-size:11.5px; color:var(--sub); margin-top:10px;}
+
+  .hidden{display:none;}
+  .foot{margin-top:auto; padding-top:26px; text-align:center; font-size:10.5px; color:#C9B4BE;}
+  @media (prefers-reduced-motion: no-preference){
+    .card,.hero{animation:up .35s ease;}
+    @keyframes up{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="head"><div class="mini">EASY SURVEY</div></div>
+
+  <!-- ===== start ===== -->
+  <section id="v-start">
+    <div class="hero">
+      <div class="h1">＼ 60秒だけ ／<br>かんたんアンケート</div>
+      <div class="h2">タップするだけで終わります</div>
+      <div class="meta">
+        <span class="pill">全6問</span><span class="pill">約60秒</span><span class="pill">お礼つき🎁</span>
+      </div>
+    </div>
+    <div class="card">
+      <p class="lead">これからお送りする内容を、あなたに合うものだけに絞りたいと思っています。そのために、6つだけ質問をご用意しました。</p>
+      <p class="lead">「なんとなく登録しただけ」という方も、そのままの気持ちで大丈夫です。</p>
+      <button class="btn" id="start">アンケートをはじめる</button>
+      <p class="privacy">いただいた回答は、今後のご案内の改善のためだけに使用します。</p>
+    </div>
+  </section>
+
+  <!-- ===== questions ===== -->
+  <section id="v-q" class="hidden">
+    <div class="prog"><span class="txt" id="prog-txt">Q1 / 6</span><div class="bar"><i id="prog-bar"></i></div></div>
+    <div class="card">
+      <div class="qno" id="qno"></div>
+      <div class="qtext" id="qtext"></div>
+      <div class="opts" id="opts"></div>
+      <button class="back hidden" id="back">← ひとつ前にもどる</button>
+    </div>
+  </section>
+
+  <!-- ===== thanks ===== -->
+  <section id="v-thanks" class="hidden">
+    <div class="card thanks">
+      <div class="thanks-emoji">🌷</div>
+      <h2>ありがとうございました</h2>
+      <p>お答えいただいた内容に合わせて、これからのご案内をお届けしますね。</p>
+      <div class="giftbox">
+        <div class="g1">🎁 お礼のプレゼント</div>
+        <div class="g2">ABCash 人気レッスン動画（約10分）</div>
+      </div>
+      <a class="btn" id="video-btn" target="_blank" rel="noopener">動画を見る</a>
+      <p class="note">体験会が気になった方は、いつでもこちらからどうぞ。</p>
+      <a class="btn ghost" id="reserve-btn" target="_blank" rel="noopener">日程をちらっと見る</a>
+    </div>
+  </section>
+
+  <div class="foot">powered by survey form</div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= 設定（ここだけ書き換える） ================= */
+  var CONFIG = {
+    GAS_URL:     "",   // 【設定してください】回答を保存するGASウェブアプリのURL
+    VIDEO_URL:   "",   // 【設定してください】特典動画のURL（ABCash様ご選定）
+    RESERVE_URL: ""    // 【設定してください】体験会の予約ページURL
+  };
+  /* ============================================================ */
+
+  var QS = [
+    { id:"q1", no:"Q1", text:"まず、あなたのことを教えてください",
+      opts:["20代 女性","30代 女性","40代以上 女性","男性"],
+      tags:["attr_f20","attr_f30","attr_f40","attr_male"] },
+    { id:"q2", no:"Q2", text:"LINEに登録したとき、どんな気持ちでしたか？（本音でOKです）",
+      opts:["診断をやってみたかっただけ","お金のこと、そろそろ何とかしたいと思っていた","特典やプレゼントが気になった","正直、あまり覚えていない"],
+      tags:["mot_shindan","mot_money","mot_tokuten","mot_none"] },
+    { id:"q3", no:"Q3", text:"いま一番気になる「お金のこと」は？",
+      opts:["貯金がなかなか増えない","NISA・投資がよくわからない","毎月のやりくり・家計","将来のお金（結婚・子育て・老後）","趣味や旅行とお金の両立"],
+      tags:["need_chokin","need_nisa","need_kakei","need_mirai","need_ryoritsu"], branchOn:3 },
+    { id:"q3_2", no:"もう少しだけ", text:"「将来のお金」の中で、特に気になるのは？", branch:true,
+      opts:["結婚のこと","子育て・教育費のこと","老後のこと","ぜんぶ、ばくぜんと不安"],
+      tags:["mirai_kekkon","mirai_kosodate","mirai_rougo","mirai_zentai"] },
+    { id:"q4", no:"Q4", text:"そのお金のこと、いつごろから動きたいですか？",
+      opts:["すぐにでも","3ヶ月以内には","今年中には","いつかは、と思っている","まだ考えていない"],
+      tags:["when_now","when_3m","when_year","when_someday","when_none"] },
+    { id:"q5", no:"Q5", text:"ABCashの無料体験会（オンライン・マンツーマンでプロに相談できる時間）について教えてください",
+      opts:["知らなかった","気になるけれど、営業されそうで少し不安","気になるけれど、日程や時間が合わない","内容がよくわからない","今は興味がない"],
+      tags:["blk_unknown","blk_eigyo","blk_nittei","blk_naiyo","blk_nointerest"] },
+    { id:"q6", no:"Q6", text:"これからのご案内は、どれが一番うれしいですか？",
+      opts:["自分のタイプに合ったお金の整え方","体験会の日程・内容の案内","お金の豆知識やクイズ","最低限の連絡だけでいい"],
+      tags:["pref_type","pref_taiken","pref_quiz","pref_min"] }
+  ];
+
+  var vStart=document.getElementById("v-start"),
+      vQ=document.getElementById("v-q"),
+      vThanks=document.getElementById("v-thanks");
+  var progTxt=document.getElementById("prog-txt"), progBar=document.getElementById("prog-bar");
+  var qnoEl=document.getElementById("qno"), qtextEl=document.getElementById("qtext"), optsEl=document.getElementById("opts");
+  var backBtn=document.getElementById("back");
+
+  var params=new URLSearchParams(location.search);
+  var lineId=params.get("line_id")||params.get("user_id")||"";
+  var src=params.get("src")||"";
+
+  var flow=[];           // 実際に表示する設問列（枝分かれを動的に挿入）
+  var answers={};        // {q1:{label,tag}, ...}
+  var pos=0;
+
+  function mainNumber(q){  // 表示用「Qn / 6」
+    var n=0;
+    for(var i=0;i<QS.length;i++){ if(!QS[i].branch){ n++; } if(QS[i]===q) break; }
+    return n;
+  }
+
+  function show(view){
+    vStart.classList.add("hidden"); vQ.classList.add("hidden"); vThanks.classList.add("hidden");
+    view.classList.remove("hidden");
+    window.scrollTo(0,0);
+  }
+
+  function render(){
+    var q=flow[pos];
+    if(q.branch){ progTxt.textContent="＋1問"; }
+    else { progTxt.textContent="Q"+mainNumber(q)+" / 6"; }
+    var answered=Object.keys(answers).length;
+    progBar.style.width=Math.min(100, Math.round(answered/6*100))+"%";
+    qnoEl.textContent=q.branch ? "追加の質問（該当の方だけ）" : q.no;
+    qtextEl.textContent=q.text;
+    optsEl.innerHTML="";
+    q.opts.forEach(function(label,i){
+      var b=document.createElement("button"); b.className="opt"; b.type="button"; b.textContent=label;
+      b.addEventListener("click", function(){ choose(q,i); });
+      optsEl.appendChild(b);
+    });
+    backBtn.classList.toggle("hidden", pos===0);
+  }
+
+  function choose(q,i){
+    answers[q.id]={label:q.opts[i], tag:q.tags[i]};
+    // 枝分かれの動的挿入・削除
+    if(q.branchOn!==undefined){
+      var branchQ=QS.filter(function(x){return x.branch;})[0];
+      var bIdx=flow.indexOf(branchQ);
+      if(i===q.branchOn && bIdx===-1){ flow.splice(pos+1,0,branchQ); }
+      if(i!==q.branchOn){ if(bIdx>-1){ flow.splice(bIdx,1); } delete answers[branchQ.id]; }
+    }
+    if(pos+1<flow.length){ pos++; render(); }
+    else { submit(); }
+  }
+
+  backBtn.addEventListener("click", function(){
+    if(pos>0){ var cur=flow[pos]; delete answers[cur.id]; pos--; delete answers[flow[pos].id]; render(); }
+  });
+
+  function submit(){
+    show(vThanks);
+    var videoBtn=document.getElementById("video-btn"), reserveBtn=document.getElementById("reserve-btn");
+    if(CONFIG.VIDEO_URL){ videoBtn.href=CONFIG.VIDEO_URL; } else { videoBtn.style.display="none"; }
+    if(CONFIG.RESERVE_URL){ reserveBtn.href=CONFIG.RESERVE_URL; } else { reserveBtn.style.display="none"; }
+
+    if(!CONFIG.GAS_URL) return;
+    var body=new URLSearchParams();
+    body.set("line_id", lineId);
+    body.set("src", src);
+    QS.forEach(function(q){
+      var a=answers[q.id];
+      body.set(q.id, a ? a.label : "");
+      body.set(q.id+"_tag", a ? a.tag : "");
+    });
+    body.set("ua", navigator.userAgent||"");
+    try{
+      fetch(CONFIG.GAS_URL, {method:"POST", mode:"no-cors", body:body});
+    }catch(e){ /* 送信失敗時もユーザー体験は止めない */ }
+  }
+
+  document.getElementById("start").addEventListener("click", function(){
+    flow=QS.filter(function(q){return !q.branch;});
+    answers={}; pos=0;
+    show(vQ); render();
+  });
+})();
+</script>
+</body>
+</html>
